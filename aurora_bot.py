@@ -45,7 +45,7 @@ COOKIES_AVAILABLE = os.path.exists(COOKIES_PATH)
 #   2. youtube-music  (best global coverage, may bot-check on datacenter IPs)
 #   3. youtube        (fallback)
 #   4. bandcamp       (last resort, artist-uploaded)
-SPOTDL_AUDIO_PROVIDERS = ["soundcloud", "youtube-music", "youtube", "bandcamp"]
+SPOTDL_AUDIO_PROVIDERS = ["youtube-music", "soundcloud", "youtube", "bandcamp"]
 SPOTIFY_AUDIO_BITRATE = "192"     # default mp3 bitrate (overridden by user setting)
 SPOTIFY_ENABLED = True            # set False at runtime if spotapi/spotdl import fails
 
@@ -324,6 +324,7 @@ T = {
         "stats_body": "کاربر: {user_count} مورد، {user_bytes}\nکل ربات: {total_count} مورد، {total_bytes}",
         "search_prompt": "برای جستجو بنویس: /search کلمه‌کلیدی",
         "searching": "در حال جستجو در SoundCloud... 🔎",
+        "searching_spotify": "در حال جستجو در اسپاتیفای... 🔎",
         "searching_with_count": "در حال جستجو در SoundCloud... 🔎 ({count} نتیجه یافت شد)",
         "search_results_found": "✅ {count} نتیجه پیدا شد",
         "no_results_found": "نتیجه‌ای پیدا نشد",
@@ -425,20 +426,21 @@ T = {
         "youtube_selected_quality": "✅ کیفیت انتخاب شد: {quality}",
         "youtube_downloading": "در حال دانلود با کیفیت {quality}...",
         # YouTube Shorts specific
-        "youtube_shorts_detected": "🎬 YouTube Short detected!",
-        "youtube_shorts_prompt": "Choose download option:",
-        "youtube_shorts_video": "📹 Video",
-        "youtube_shorts_audio": "🎵 Audio only",
-        "youtube_shorts_downloading": "Downloading YouTube Short...",
+        "youtube_shorts_detected": "🎬 این یه ویدیوی کوتاه (Short) از یوتیوبه!",
+        "youtube_shorts_prompt": "نوع دانلود رو انتخاب کن:",
+        "youtube_shorts_video": "📹 ویدیو",
+        "youtube_shorts_audio": "🎵 فقط صدا",
+        "youtube_shorts_downloading": "⏳ در حال دانلود ویدیوی کوتاه...",
         # Spotify
         "spotify_disabled": "❗️ ماژول اسپاتیفای در دسترس نیست (spotapi نصب نیست).",
         "spotify_invalid": "❗️ لینک اسپاتیفای معتبر نیست. لینک ترک، آلبوم یا پلی‌لیست بفرست.",
         "spotify_fetching_track": "🔎 در حال گرفتن اطلاعات ترک از اسپاتیفای...",
         "spotify_fetching_album": "🔎 در حال گرفتن اطلاعات آلبوم از اسپاتیفای...",
         "spotify_fetching_playlist": "🔎 در حال گرفتن اطلاعات پلی‌لیست از اسپاتیفای...",
-        "spotify_track_downloading": "⏬ در حال دانلود ترک اسپاتیفای...",
-        "spotify_searching_audio": "🎵 در حال جستجوی صدا (YouTube → SoundCloud)...",
-        "spotify_single_done": "✅ ترک اسپاتیفای آماده شد",
+        "spotify_track_downloading": "⏳ در حال دانلود ترک...",
+        "spotify_searching_audio": "🎵 در حال آماده‌سازی صدا...",
+        "spotify_single_done": "✅ ترک آماده شد",
+        "track_done": "✅ ترک آماده شد",
         "spotify_album_found": "💿 آلبوم پیدا شد: <b>{name}</b>\n👤 {artist}\n🎵 {count} ترک",
         "spotify_playlist_found": "📂 پلی‌لیست پیدا شد: <b>{name}</b>\n👤 {owner}\n🎵 {count} ترک",
         "spotify_select_track": "🎵 یک ترک انتخاب کن یا همه رو دانلود کن:",
@@ -476,6 +478,16 @@ T = {
         "menu_features": "🌟 قابلیت‌ها",
         "menu_stats": "📊 آمار",
         "menu_search": "🔍 جستجوی آهنگ",
+        "search_engine_title": "🔍 موتور جستجو",
+        "search_engine_prompt": "موتور جستجو رو انتخاب کن:",
+        "search_engine_spotify": "🟢 Spotify (پیش‌فرض)",
+        "search_engine_soundcloud": "🎵 SoundCloud",
+        "search_engine_set": "✅ موتور جستجو تنظیم شد: {engine}",
+        "search_prompt_spotify": "🔍 برای جستجو در Spotify بنویس:\nنام آهنگ یا آرتیست",
+        "search_no_query": "❗️ عبارت جستجو خالیه. بعد از /search کلمه‌کلیدی بنویس.",
+        "search_engine_current": "کنونی: {engine}",
+        "search_no_results_both": "❗️ نتیجه‌ای در Spotify و SoundCloud پیدا نشد.",
+        "search_try_other": "💡 میتونی موتور جستجو رو عوض کنی:",
         "menu_main": "🏠 منوی اصلی",
         "menu_back": "🔙 بازگشت",
         # Album / playlist keyboard
@@ -505,6 +517,25 @@ T = {
         "batch_progress_cancelable": "📦 دانلود گروهی\n{bar} {pct}% [{done}/{total}]\n🎵 در حال: {current}",
         "batch_failed_list": "\n\n⚠️ ناموفق‌ها ({count}):\n{list}",
         "batch_failed_more": "\n... و {count} مورد دیگر",
+        # Common UI strings
+        "ui_ok": "✅",
+        "ui_invalid": "❗️ نامعتبر",
+        "ui_invalid_page": "❗️ صفحه نامعتبر",
+        "ui_invalid_selection": "❗️ انتخاب نامعتبر",
+        "ui_url_not_found": "❗️ لینک پیدا نشد",
+        "ui_choice_expired": "❗️ انتخاب منقضی شده. دوباره تلاش کن.",
+        # Error messages (localized)
+        "err_track_not_found": "ترک پیدا نشد",
+        "err_no_quality": "کیفیت مناسبی پیدا نشد",
+        "err_process_failed": "پردازش فایل ناموفق بود",
+        "err_file_too_large": "فایل خیلی بزرگه: {size}",
+        "err_unsupported_link": "لینک پشتیبانی نمی‌شه",
+        "err_drm_fallback": "محافظت DRM، fallback ناموفق بود",
+        "err_download_failed": "دانلود ناموفق بود",
+        "err_send_failed": "ارسال فایل ناموفق بود: {err}",
+        "drm_fallback_msg": "🔄 در حال تلاش برای دانلود از منبع جایگزین...",
+        "search_ready_spotify": "✅ موتور جستجو: Spotify\n\nحالا کافیه اسم آهنگ یا آرتیست رو بفرستی تا برات بگردم.",
+        "search_ready_soundcloud": "✅ موتور جستجو: SoundCloud\n\nحالا کافیه اسم آهنگ یا آرتیست رو بفرستی تا برات بگردم.",
     },
     "en": {
         "start": "🌐 Welcome to the Multi-Platform Downloader Bot!\n\nThis bot provides downloading capabilities from various platforms with the best possible quality. Please join the channel to use the bot.",
@@ -524,6 +555,7 @@ T = {
         "stats_body": "You: {user_count} items, {user_bytes}\nGlobal: {total_count} items, {total_bytes}",
         "search_prompt": "To search, type: /search keyword",
         "searching": "Searching SoundCloud... 🔎",
+        "searching_spotify": "Searching Spotify... 🔎",
         "searching_with_count": "Searching SoundCloud... 🔎 ({count} results found)",
         "search_results_found": "✅ {count} results found",
         "no_results_found": "No results found",
@@ -636,9 +668,10 @@ T = {
         "spotify_fetching_track": "🔎 Fetching track info from Spotify...",
         "spotify_fetching_album": "🔎 Fetching album info from Spotify...",
         "spotify_fetching_playlist": "🔎 Fetching playlist info from Spotify...",
-        "spotify_track_downloading": "⏬ Downloading Spotify track...",
-        "spotify_searching_audio": "🎵 Searching audio (YouTube → SoundCloud)...",
-        "spotify_single_done": "✅ Spotify track ready",
+        "spotify_track_downloading": "⏳ Downloading track...",
+        "spotify_searching_audio": "🎵 Preparing audio...",
+        "spotify_single_done": "✅ Track ready",
+        "track_done": "✅ Track ready",
         "spotify_album_found": "💿 Album found: <b>{name}</b>\n👤 {artist}\n🎵 {count} tracks",
         "spotify_playlist_found": "📂 Playlist found: <b>{name}</b>\n👤 {owner}\n🎵 {count} tracks",
         "spotify_select_track": "🎵 Pick a track or download all:",
@@ -676,6 +709,16 @@ T = {
         "menu_features": "🌟 Features",
         "menu_stats": "📊 Stats",
         "menu_search": "🔍 Search songs",
+        "search_engine_title": "🔍 Search Engine",
+        "search_engine_prompt": "Choose your search engine:",
+        "search_engine_spotify": "🟢 Spotify (default)",
+        "search_engine_soundcloud": "🎵 SoundCloud",
+        "search_engine_set": "✅ Search engine set: {engine}",
+        "search_prompt_spotify": "🔍 To search on Spotify, type:\nSong name or artist",
+        "search_no_query": "❗️ Search query is empty. Type a keyword after /search.",
+        "search_engine_current": "Current: {engine}",
+        "search_no_results_both": "❗️ No results found on Spotify or SoundCloud.",
+        "search_try_other": "💡 You can switch search engine:",
         "menu_main": "🏠 Main Menu",
         "menu_back": "🔙 Back",
         # Album / playlist keyboard
@@ -705,6 +748,25 @@ T = {
         "batch_progress_cancelable": "📦 Batch download\n{bar} {pct}% [{done}/{total}]\n🎵 Now: {current}",
         "batch_failed_list": "\n\n⚠️ Failed ({count}):\n{list}",
         "batch_failed_more": "\n... and {count} more",
+        # Common UI strings
+        "ui_ok": "✅",
+        "ui_invalid": "❗️ Invalid",
+        "ui_invalid_page": "❗️ Invalid page",
+        "ui_invalid_selection": "❗️ Invalid selection",
+        "ui_url_not_found": "❗️ URL not found",
+        "ui_choice_expired": "❗️ Choice expired. Please try again.",
+        # Error messages (localized)
+        "err_track_not_found": "Track not found",
+        "err_no_quality": "No suitable quality found",
+        "err_process_failed": "Failed to process file",
+        "err_file_too_large": "File too large: {size}",
+        "err_unsupported_link": "Unsupported link",
+        "err_drm_fallback": "DRM protected, fallback failed",
+        "err_download_failed": "Download failed",
+        "err_send_failed": "Failed to send file: {err}",
+        "drm_fallback_msg": "🔄 Trying an alternative source...",
+        "search_ready_spotify": "✅ Search engine: Spotify\n\nNow just send me a song name or artist to search.",
+        "search_ready_soundcloud": "✅ Search engine: SoundCloud\n\nNow just send me a song name or artist to search.",
     },
 }
 
@@ -991,6 +1053,12 @@ def db_init():
             )
         """)
 
+        # Migration: add search_engine column if not present
+        try:
+            c.execute("ALTER TABLE user_settings ADD COLUMN search_engine TEXT")
+        except Exception:
+            pass  # column already exists
+
         c.execute("INSERT OR IGNORE INTO totals (id, count, bytes) VALUES (1, 0, 0)")
         c.execute("INSERT OR IGNORE INTO uptime_stats (id, total_downloads, total_processed) VALUES (1, 0, 0)")
 
@@ -1087,6 +1155,29 @@ def get_platform_quality_label(chat_id, platform_key, lang=None):
         if v == val:
             return fa if lang == "fa" else en
     return val
+
+# ===== Search engine preference =====
+DEFAULT_SEARCH_ENGINE = "spotify"  # default search engine
+
+def get_search_engine(chat_id):
+    """Get user's preferred search engine: 'spotify' or 'soundcloud'."""
+    with db_pool.get_connection() as conn:
+        c = conn.cursor()
+        c.execute("SELECT search_engine FROM user_settings WHERE chat_id=?", (chat_id,))
+        row = c.fetchone()
+        if row and row[0] in ("spotify", "soundcloud"):
+            return row[0]
+    return DEFAULT_SEARCH_ENGINE
+
+def set_search_engine(chat_id, engine):
+    """Set user's preferred search engine."""
+    if engine not in ("spotify", "soundcloud"):
+        return
+    with db_pool.get_connection() as conn:
+        c = conn.cursor()
+        c.execute("INSERT OR IGNORE INTO user_settings (chat_id) VALUES (?)", (chat_id,))
+        c.execute("UPDATE user_settings SET search_engine=? WHERE chat_id=?", (engine, chat_id))
+        conn.commit()
 
 def add_detailed_stats(chat_id, platform, file_type, file_size):
     """Add detailed statistics to database with connection pooling"""
@@ -2410,7 +2501,8 @@ def create_youtube_quality_keyboard(qualities, chat_id):
             current_row = []
     if current_row:
         kb.row(*current_row)
-    
+    # Cancel button
+    kb.row(btn(tr(chat_id, "close_menu"), callback_data="yt_cancel", style="danger"))
     return kb
 
 def create_youtube_shorts_keyboard(chat_id):
@@ -2426,6 +2518,8 @@ def create_youtube_shorts_keyboard(chat_id):
         btn(video_btn, callback_data="yt_shorts:video", style="primary"),
         btn(audio_btn, callback_data="yt_shorts:audio", style="success"),
     )
+    # Cancel button
+    kb.row(btn(tr(chat_id, "close_menu"), callback_data="yt_cancel", style="danger"))
     return kb
 
 # ===== YouTube Quality Selection Handler =====
@@ -3104,6 +3198,49 @@ def extract_spotify_id(url):
         return m.group(1), m.group(2)
     return None, None
 
+def spotify_search_tracks(query, limit=15):
+    """Search Spotify for tracks using spotapi Public.song_search().
+
+    Returns a list of dicts: {title, artist, id, url, duration, cover, thumb, album}.
+    """
+    try:
+        results = []
+        for batch in _SpPublic.song_search(query):
+            if isinstance(batch, list):
+                for item_wrapper in batch[:limit]:
+                    item = (item_wrapper.get("item") or {}).get("data") or {}
+                    if not item.get("name"):
+                        continue
+                    uri = item.get("uri") or ""
+                    tid = uri.split(":")[-1] if uri.startswith("spotify:track:") else None
+                    if not tid:
+                        continue
+                    artists_obj = item.get("artists") or {}
+                    artist_items = artists_obj.get("items") or []
+                    artist_names = [a.get("profile", {}).get("name") for a in artist_items if a.get("profile", {}).get("name")]
+                    artist = ", ".join(artist_names) if artist_names else "Unknown"
+                    album_obj = item.get("albumOfTrack") or {}
+                    cover_sources = (album_obj.get("coverArt") or {}).get("sources") or []
+                    cover = _sp_largest_image(cover_sources)
+                    duration_ms = (item.get("duration") or {}).get("totalMilliseconds", 0)
+                    results.append({
+                        "title": item.get("name") or "Unknown",
+                        "artist": artist,
+                        "id": tid,
+                        "url": f"https://open.spotify.com/track/{tid}",
+                        "duration": int(duration_ms // 1000),
+                        "cover": cover,
+                        "thumb": cover,
+                        "album": album_obj.get("name"),
+                    })
+                    if len(results) >= limit:
+                        break
+            break  # only first batch
+        return results
+    except Exception as e:
+        print(f"[Spotify search] error: {e}")
+        return []
+
 def spotify_track_info(track_id):
     """Fetch single track metadata via spotapi."""
     data = _SpPublic.song_info(track_id)
@@ -3427,33 +3564,89 @@ def download_spotify_track_audio(track_meta, workdir, progress_hook=None, chat_i
         song = None
 
     if song is not None:
-        # Step 1a: try all providers
+        # Step 1a: try all providers (fastest path if it works)
         result = _try_spotdl(song, SPOTDL_AUDIO_PROVIDERS, "")
         if result:
             return result
 
-        # Step 1b: all providers failed (likely SoundCloud DRM) → retry youtube-music only
-        print(f"[Spotify] retrying with youtube-music only (SoundCloud DRM?)")
-        result = _try_spotdl(song, ["youtube-music"], " (yt-music retry)")
-        if result:
-            return result
+    # === Step 2: Direct SoundCloud search via yt-dlp ===
+    # This is the KEY fallback: when spotdl fails (YouTube Music bot-check, DRM, etc.),
+    # search SoundCloud directly. Many tracks ARE on SoundCloud without DRM, but spotdl
+    # never reaches the SoundCloud provider because it finds a YouTube result first and fails.
+    try:
+        query = f"{track_meta.get('artist','')} - {track_meta.get('title','')}".strip(" -")
+        if query:
+            print(f"[Spotify] SoundCloud direct search: {query}")
+            sc_opts = {
+                "format": "bestaudio/best",
+                "outtmpl": os.path.join(workdir, "%(title).80s.%(ext)s"),
+                "quiet": True, "no_warnings": True,
+                "default_search": "scsearch", "noplaylist": True,
+                "socket_timeout": 20, "retries": 1, "extractor_retries": 1,
+                "ignoreerrors": True, "nocheckcertificate": True,
+                "logger": _SilentLogger(),
+                "postprocessors": [
+                    {"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": bitrate},
+                ],
+            }
+            with yt_dlp.YoutubeDL(sc_opts) as ydl:
+                info = ydl.extract_info(f"scsearch1:{query}", download=True)
+            entries = [e for e in (info.get("entries") or []) if e]
+            if entries:
+                mp3_files = [f for f in os.listdir(workdir) if f.lower().endswith(".mp3")]
+                if mp3_files:
+                    fp = os.path.join(workdir, sorted(mp3_files, key=lambda f: os.path.getmtime(os.path.join(workdir, f)))[-1])
+                    file_size = os.path.getsize(fp)
+                    print(f"[Spotify] SoundCloud OK: {human_size(file_size)}")
+                    # Size guard
+                    if file_size > SIZE_GUARD:
+                        for lower_br in ["192", "128", "96"]:
+                            if _sp_reencode_mp3(fp, bitrate=lower_br):
+                                file_size = os.path.getsize(fp)
+                                if file_size <= SIZE_GUARD:
+                                    break
+                    _sp_tag_mp3(fp, track_meta, cover_url=track_meta.get("cover"))
+                    safe_artist = sanitize_name(track_meta.get("artist") or "Unknown")
+                    safe_title = sanitize_name(track_meta.get("title") or "Unknown")
+                    new_fp = os.path.join(workdir, f"{safe_artist} - {safe_title}.mp3")
+                    try:
+                        if os.path.abspath(fp) != os.path.abspath(new_fp):
+                            if os.path.exists(new_fp):
+                                os.remove(new_fp)
+                            os.rename(fp, new_fp)
+                        fp = new_fp
+                    except Exception:
+                        pass
+                    thumb_file = ""
+                    if track_meta.get("cover"):
+                        thumb_file = file_processor.download_thumb(track_meta["cover"], workdir)
+                    return {
+                        "filepath": fp,
+                        "title": track_meta.get("title") or "Unknown",
+                        "artist": track_meta.get("artist") or "Unknown",
+                        "album": track_meta.get("album"),
+                        "size": os.path.getsize(fp),
+                        "duration": track_meta.get("duration") or 0,
+                        "thumb_file": thumb_file,
+                        "ext": "mp3",
+                        "cover": track_meta.get("cover"),
+                    }
+            else:
+                print(f"[Spotify] SoundCloud direct search: no results")
+    except Exception as e:
+        print(f"[Spotify] SoundCloud direct search failed: {type(e).__name__}: {str(e)[:150]}")
 
-    # === Step 2: Song.from_search_term + all providers ===
+    # === Step 3: Last resort — spotdl search by term ===
     try:
         from spotdl.types.song import Song as _SpotdlSong
         query = f"{track_meta.get('artist','')} - {track_meta.get('title','')}".strip(" -")
-        print(f"[Spotify] fallback search: {query}")
+        print(f"[Spotify] last resort spotdl search: {query}")
         song2 = _SpotdlSong.from_search_term(query)
-        result = _try_spotdl(song2, SPOTDL_AUDIO_PROVIDERS, " (search fallback)")
-        if result:
-            return result
-
-        # Step 2b: try youtube-music only
-        result = _try_spotdl(song2, ["youtube-music"], " (search yt-music)")
+        result = _try_spotdl(song2, ["youtube-music", "youtube"], " (last resort)")
         if result:
             return result
     except Exception as e:
-        print(f"[Spotify] fallback search failed: {type(e).__name__}: {str(e)[:150]}")
+        print(f"[Spotify] last resort failed: {type(e).__name__}: {str(e)[:150]}")
 
     print(f"[Spotify] ALL methods failed for '{query_label}'")
     return None
@@ -3898,7 +4091,7 @@ def handle_single_soundcloud(chat_id, url):
             # Check if it's a DRM-protected track → try YouTube fallback
             if res.get("drm"):
                 print(f"[SoundCloud] DRM detected, trying YouTube fallback")
-                safe_edit_message("🔄 در حال دانلود از YouTube (SoundCloud DRM)...", chat_id, msg_id)
+                safe_edit_message(tr(chat_id, "drm_fallback_msg"), chat_id, msg_id)
                 # Get track metadata for the fallback
                 track_meta = {
                     "title": "Unknown",
@@ -3920,7 +4113,7 @@ def handle_single_soundcloud(chat_id, url):
                     pass
                 item = _sc_youtube_fallback(track_meta, tmpdir)
                 if item:
-                    safe_edit_message(tr(chat_id, "spotify_single_done"), chat_id, msg_id)
+                    safe_edit_message(tr(chat_id, "track_done"), chat_id, msg_id)
                     try:
                         send_sc_item(chat_id, item, url)
                     except Exception as e:
@@ -3930,7 +4123,7 @@ def handle_single_soundcloud(chat_id, url):
                             shutil.rmtree(tmpdir, ignore_errors=True)
                     return
                 else:
-                    safe_edit_message(tr(chat_id, "error", err="DRM protected, YouTube fallback failed"), chat_id, msg_id)
+                    safe_edit_message(tr(chat_id, "error", err=tr(chat_id, "err_drm_fallback")), chat_id, msg_id)
                     if tmpdir and os.path.exists(tmpdir):
                         shutil.rmtree(tmpdir, ignore_errors=True)
                     return
@@ -4176,6 +4369,12 @@ def _is_batch_cancelled(chat_id):
 def _clear_batch_cancel(chat_id):
     """Remove the cancel flag after the batch finishes."""
     _batch_cancel_flags.pop(chat_id, None)
+
+def _make_progress_bar(pct, width=20):
+    """Create a visual progress bar string: [████████░░░░░░░░░░░░]"""
+    pct = max(0, min(100, int(pct)))
+    filled = int(width * pct / 100)
+    return "[" + "█" * filled + "░" * (width - filled) + "]"
 
 def _format_failed_list(chat_id, failed):
     """Format the list of failed tracks for the final message.
@@ -4437,7 +4636,7 @@ def batch_download_and_send(chat_id, kind, count=None):
             if tmpdir and os.path.exists(tmpdir):
                 shutil.rmtree(tmpdir, ignore_errors=True)
         # avoid Telegram flood
-        time.sleep(0.8)
+        time.sleep(0.3)
 
     # 3) final summary
     errors_str = _format_failed_list(chat_id, failed)
@@ -4554,11 +4753,16 @@ def create_paginated_keyboard(choices, chat_id, page=0, per_page=15, prefix="sea
     if nav_row:
         kb.row(*nav_row)
 
-    # back to album menu + cancel for playlist picker
+    # navigation footer per context
     if prefix == "playlist":
         kb.row(
             btn(tr(chat_id, "menu_back"), callback_data="sc_album_menu", style="primary"),
             btn(tr(chat_id, "album_cancel"), callback_data="sc_close", style="danger"),
+        )
+    elif prefix == "search":
+        kb.row(
+            btn(tr(chat_id, "menu_main"), callback_data="open_main_menu", style="primary"),
+            btn(tr(chat_id, "close_menu"), callback_data="sc_close", style="danger"),
         )
 
     return kb
@@ -4775,7 +4979,7 @@ def create_main_menu_keyboard(chat_id):
     )
     kb.row(
         btn(tr(chat_id, "menu_stats"), callback_data="open_stats", style="primary"),
-        btn(tr(chat_id, "menu_search"), callback_data="noop", style="primary"),
+        btn(tr(chat_id, "menu_search"), callback_data="start_search", style="primary"),
     )
     return kb
 
@@ -4806,6 +5010,75 @@ def create_language_keyboard(chat_id=None):
         kb.row(btn(tr(chat_id, "menu_back"), callback_data="open_settings", style="primary"))
     return kb
 
+def create_search_engine_keyboard(chat_id):
+    """Search engine picker (Spotify / SoundCloud)."""
+    current = get_search_engine(chat_id)
+    kb = InlineKeyboardMarkup()
+    kb.row(btn(tr(chat_id, "search_engine_spotify"), callback_data="set_search_engine:spotify",
+              style="success" if current == "spotify" else "primary"))
+    kb.row(btn(tr(chat_id, "search_engine_soundcloud"), callback_data="set_search_engine:soundcloud",
+              style="success" if current == "soundcloud" else "primary"))
+    kb.row(btn(tr(chat_id, "menu_main"), callback_data="open_main_menu", style="primary"))
+    return kb
+
+def do_search_spotify(chat_id, query):
+    """Search Spotify for tracks and show paginated results."""
+    lang = get_user_lang(chat_id) or "en"
+    initial_msg = bot.send_message(chat_id, tr(chat_id, "searching_spotify"))
+    msg_id = initial_msg.message_id
+
+    try:
+        choices = spotify_search_tracks(query, limit=15)
+        if not choices:
+            bot.edit_message_text(tr(chat_id, "no_results_found"), chat_id, msg_id)
+            # Offer SoundCloud fallback
+            kb = InlineKeyboardMarkup()
+            kb.row(btn("🎵 SoundCloud", callback_data=f"search_sc:{query[:60]}", style="primary"))
+            kb.row(btn(tr(chat_id, "menu_main"), callback_data="open_main_menu", style="primary"))
+            bot.send_message(chat_id, tr(chat_id, "search_try_other"), reply_markup=kb)
+            return
+
+        # Save choices in spotify_cache for picker
+        save_spotify_choices(chat_id, choices)
+        bot.edit_message_text(tr(chat_id, "search_results_found", count=len(choices)), chat_id, msg_id)
+
+        # Use the Spotify artist picker keyboard (reuse for search results)
+        kb = create_spotify_search_keyboard(chat_id, choices, page=0, per_page=10)
+        bot.send_message(chat_id, tr(chat_id, "pick_from_results"), reply_markup=kb)
+    except Exception as e:
+        bot.edit_message_text(tr(chat_id, "error", err=str(e)), chat_id, msg_id)
+
+def create_spotify_search_keyboard(chat_id, tracks, page=0, per_page=10):
+    """Paginated keyboard for Spotify search results (reuses spotify_cache)."""
+    kb = InlineKeyboardMarkup()
+    if not tracks:
+        return kb
+    total = len(tracks)
+    start_idx = page * per_page
+    end_idx = min(start_idx + per_page, total)
+
+    for i in range(start_idx, end_idx):
+        t = tracks[i]
+        artist = t.get("artist") or "Unknown"
+        title = t.get("title") or "Unknown"
+        label = f"{i+1}. {artist} - {title}"
+        kb.row(btn(label[:60], callback_data=f"sp_pick:{i}", style="primary"))
+
+    nav = []
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    if page > 0:
+        nav.append(btn(tr(chat_id, "previous_page"), callback_data=f"sp_search_page:{page-1}", style="primary"))
+    nav.append(btn(tr(chat_id, "page_number", page=page+1, total_pages=total_pages), callback_data="noop", style="normal"))
+    if end_idx < total:
+        nav.append(btn(tr(chat_id, "next_page"), callback_data=f"sp_search_page:{page+1}", style="primary"))
+    if nav:
+        kb.row(*nav)
+    kb.row(
+        btn(tr(chat_id, "menu_main"), callback_data="open_main_menu", style="primary"),
+        btn(tr(chat_id, "close_menu"), callback_data="sp_close", style="danger"),
+    )
+    return kb
+
 # Map platform keys to settings labels
 _PLATFORM_SETTINGS = [
     ("sc",        "settings_sc_quality",     "setqual:sc:"),
@@ -4817,12 +5090,16 @@ _PLATFORM_SETTINGS = [
 ]
 
 def create_settings_keyboard(chat_id):
-    """Settings main menu: language + per-platform quality."""
+    """Settings main menu: language + search engine + per-platform quality."""
     kb = InlineKeyboardMarkup()
     lang = get_user_lang(chat_id) or "en"
     # Language row
     cur_lang_label = "فارسی 🇮🇷" if lang == "fa" else "English 🇬🇧"
     kb.row(btn(f"{tr(chat_id, 'settings_language')}  ({cur_lang_label})", callback_data="open_lang", style="primary"))
+    # Search engine row
+    cur_engine = get_search_engine(chat_id)
+    engine_label = "Spotify" if cur_engine == "spotify" else "SoundCloud"
+    kb.row(btn(f"{tr(chat_id, 'search_engine_title')}  ({engine_label})", callback_data="open_search_engine", style="primary"))
     # Per-platform quality rows (2 per row)
     row = []
     for key, label_key, _prefix in _PLATFORM_SETTINGS:
@@ -5292,9 +5569,14 @@ def cmd_search(message):
         return
     query = message.text.replace("/search", "").strip()
     if not query:
-        bot.send_message(chat_id, tr(chat_id, "search_prompt"))
+        bot.send_message(chat_id, tr(chat_id, "search_no_query"))
         return
-    do_search(chat_id, query)
+    # Route to selected search engine
+    engine = get_search_engine(chat_id)
+    if engine == "spotify":
+        do_search_spotify(chat_id, query)
+    else:
+        do_search(chat_id, query)
 
 def do_search(chat_id, query):
     lang = get_user_lang(chat_id) or "en"
@@ -5401,6 +5683,19 @@ def on_callback(call):
     # Handle YouTube Shorts selection
     if data.startswith("yt_shorts:"):
         handle_youtube_shorts_selection(call)
+        return
+
+    # Handle YouTube cancel (quality/shorts picker)
+    if data == "yt_cancel":
+        bot.answer_callback_query(call.id)
+        try:
+            bot.delete_message(chat_id, call.message.message_id)
+        except Exception as e:
+            print(f"yt_cancel delete error: {e}")
+        try:
+            clear_youtube_quality_cache(chat_id)
+        except Exception:
+            pass
         return
 
     # Handle statistics callbacks - with message editing
@@ -5710,6 +6005,76 @@ def on_callback(call):
             )
         except Exception as e:
             print(f"setqual back-to-settings edit error: {e}")
+    # ===== Search engine callbacks =====
+    elif data == "start_search":
+        # Main menu → Search: show search prompt with current engine info
+        bot.answer_callback_query(call.id)
+        engine = get_search_engine(chat_id)
+        engine_label = "Spotify" if engine == "spotify" else "SoundCloud"
+        prompt_key = "search_ready_spotify" if engine == "spotify" else "search_ready_soundcloud"
+        try:
+            kb = InlineKeyboardMarkup()
+            kb.row(
+                btn(tr(chat_id, "search_engine_title"), callback_data="open_search_engine", style="primary"),
+                btn(tr(chat_id, "menu_main"), callback_data="open_main_menu", style="primary"),
+            )
+            bot.edit_message_text(tr(chat_id, prompt_key), chat_id, call.message.message_id, reply_markup=kb)
+        except Exception as e:
+            print(f"start_search edit error: {e}")
+    elif data == "open_search_engine":
+        # Settings → Search Engine picker
+        bot.answer_callback_query(call.id)
+        try:
+            bot.edit_message_text(
+                tr(chat_id, "search_engine_prompt"),
+                chat_id, call.message.message_id,
+                reply_markup=create_search_engine_keyboard(chat_id)
+            )
+        except Exception as e:
+            print(f"open_search_engine edit error: {e}")
+    elif data.startswith("set_search_engine:"):
+        engine = data.split(":", 1)[1]
+        if engine in ("spotify", "soundcloud"):
+            set_search_engine(chat_id, engine)
+            engine_label = "Spotify" if engine == "spotify" else "SoundCloud"
+            bot.answer_callback_query(call.id, tr(chat_id, "search_engine_set", engine=engine_label))
+        else:
+            bot.answer_callback_query(call.id, tr(chat_id, "ui_invalid"))
+        # Show ready-to-search prompt with main-menu button
+        prompt_key = "search_ready_spotify" if engine == "spotify" else "search_ready_soundcloud"
+        try:
+            kb = InlineKeyboardMarkup()
+            kb.row(
+                btn(tr(chat_id, "search_engine_title"), callback_data="open_search_engine", style="primary"),
+                btn(tr(chat_id, "menu_main"), callback_data="open_main_menu", style="primary"),
+            )
+            bot.edit_message_text(tr(chat_id, prompt_key), chat_id, call.message.message_id, reply_markup=kb)
+        except Exception as e:
+            print(f"set_search_engine edit error: {e}")
+    elif data.startswith("sp_search_page:"):
+        try:
+            page = int(data.split(":", 1)[1])
+        except Exception:
+            bot.answer_callback_query(call.id, "Invalid page")
+            return
+        tracks = get_all_spotify_choices(chat_id)
+        if tracks:
+            kb = create_spotify_search_keyboard(chat_id, tracks, page=page, per_page=10)
+            try:
+                bot.edit_message_text(tr(chat_id, "pick_from_results"), call.message.chat.id, call.message.message_id, reply_markup=kb)
+            except Exception as e:
+                print(f"sp_search_page edit error: {e}")
+        bot.answer_callback_query(call.id)
+    elif data.startswith("search_sc:"):
+        # Fallback: search on SoundCloud when Spotify had no results
+        query = data.split(":", 1)[1] if ":" in data else ""
+        bot.answer_callback_query(call.id, "OK")
+        try:
+            bot.delete_message(chat_id, call.message.message_id)
+        except Exception:
+            pass
+        if query:
+            do_search(chat_id, query)
     # ===== Batch cancel (real cancel) =====
     elif data == "batch_cancel":
         bot.answer_callback_query(call.id, tr(chat_id, "batch_cancelled_short"))
@@ -5953,7 +6318,12 @@ def handle_message(message):
         else:
             bot.send_message(chat_id, tr(chat_id, "error", err="Unsupported link"))
     else:
-        do_search(chat_id, text)
+        # Route to selected search engine
+        engine = get_search_engine(chat_id)
+        if engine == "spotify":
+            do_search_spotify(chat_id, text)
+        else:
+            do_search(chat_id, text)
 
 # ===== File Senders =====
 def build_sc_caption(chat_id, item, original_url=None):
